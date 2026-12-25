@@ -1,6 +1,11 @@
 # 🤟 ISL Translator — Indian Sign Language to Speech
 
-Real-time Indian Sign Language recognition that turns signs into text and speech. Built for the **Code for a Billion** hackathon (Health track).
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](requirements.txt)
+[![Test accuracy](https://img.shields.io/badge/Test_accuracy-70.1%25-green.svg)](#model-card)
+[![Signs](https://img.shields.io/badge/ISL_signs-17-orange.svg)](#model-card)
+
+Real-time Indian Sign Language recognition that turns signs into text and speech. Built for the **Code for a Billion** hackathon (Health track), maintained as an open-source accessibility tool.
 
 **Try it:** upload a short video of someone signing → get the predicted sign, confidence, and one-tap speech output.
 
@@ -70,6 +75,28 @@ models/hand_landmarker.task    # MediaPipe hand model (included, 7.8 MB)
 
 Trained on the [INCLUDE dataset](https://zenodo.org/records/4010759) (AI4Bharat, CC-BY-4.0). Raw videos are **not** included in this repo — download them from Zenodo; see `DATASET_ATTRIBUTION.md`. The trained checkpoint and extracted-landmark pipeline are included so the demo works out of the box.
 
+## Results
+
+| Confusion matrix | Training curves |
+|---|---|
+| ![Confusion matrix](reports/confusion_matrix.png) | ![Training curves](reports/training_curves.png) |
+
+Full evaluation detail, including the confidence-gating and bias-correction work, is in `TEST_REPORT.md`. Release history is in `CHANGELOG.md`.
+
+## Roadmap
+
+- [ ] Expand vocabulary beyond 17 signs (INCLUDE has 263 signs; greetings/pronouns are the start)
+- [ ] Public hosted demo so anyone can try it without installing
+- [ ] Sentence building from consecutive signs, not just single-sign prediction
+- [ ] Testing and feedback with deaf ISL signers and interpreters
+- [ ] On-device / offline mode for low-connectivity clinics and schools
+
+## Contributing
+
+Contributions welcome — code, sign requests, documentation, and especially testing with real signers. See `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`. Maintainer: Aniket Kumar ([@AniketKumar0101](https://github.com/AniketKumar0101)).
+
+If this project helps you, a ⭐ on GitHub helps other people find it.
+
 ## Built with
 
-Developed in **AgentFoundry**, the official IDE of Code for a Billion. Open-sourced under Apache-2.0 for the hackathon — free for any NGO, school, or government body to adopt.
+Developed in **AgentFoundry**, the official IDE of Code for a Billion. Open-sourced under Apache-2.0 — free for any NGO, school, or government body to adopt.
